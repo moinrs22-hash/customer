@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Service Chatbot</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.chat-container{
+    width:400px;
+    height:600px;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+.header{
+    background:#2575fc;
+    color:white;
+    text-align:center;
+    padding:18px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.chat-box{
+    height:460px;
+    overflow-y:auto;
+    padding:15px;
+    background:#f4f4f4;
+}
+
+.message{
+    margin:10px 0;
+    padding:12px;
+    border-radius:10px;
+    max-width:80%;
+}
+
+.bot{
+    background:#e3f2fd;
+}
+
+.user{
+    background:#2575fc;
+    color:white;
+    margin-left:auto;
+}
+
+.input-area{
+    display:flex;
+    border-top:1px solid #ddd;
+}
+
+input{
+    flex:1;
+    border:none;
+    padding:15px;
+    font-size:16px;
+    outline:none;
+}
+
+button{
+    width:90px;
+    border:none;
+    background:#2575fc;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#0b5ed7;
+}
+</style>
+
+</head>
+<body>
+
+<div class="chat-container">
+
+<div class="header">
+🤖 Customer Service Bot
+</div>
+
+<div class="chat-box" id="chatBox">
+
+<div class="message bot">
+Hello! 👋<br>
+How can I help you today?
+</div>
+
+</div>
+
+<div class="input-area">
+<input
+type="text"
+id="userInput"
+placeholder="Type your message..."
+onkeypress="if(event.key==='Enter') sendMessage();">
+
+<button onclick="sendMessage()">Send</button>
+
+</div>
+
+</div>
+
+<script>
+
+function sendMessage(){
+
+let input=document.getElementById("userInput");
+let text=input.value.trim();
+
+if(text==="") return;
+
+let chat=document.getElementById("chatBox");
+
+chat.innerHTML+=`
+<div class="message user">${text}</div>
+`;
+
+let reply=getReply(text.toLowerCase());
+
+setTimeout(()=>{
+chat.innerHTML+=`
+<div class="message bot">${reply}</div>
+`;
+chat.scrollTop=chat.scrollHeight;
+},500);
+
+input.value="";
+chat.scrollTop=chat.scrollHeight;
+
+}
+
+function getReply(msg){
+
+if(msg.includes("hello") || msg.includes("hi"))
+return "Hello! 😊 How can I assist you today?";
+
+if(msg.includes("price"))
+return "Our products start from ₹499.";
+
+if(msg.includes("order"))
+return "Please provide your Order ID to check the status.";
+
+if(msg.includes("delivery"))
+return "Delivery usually takes 3–5 business days.";
+
+if(msg.includes("refund"))
+return "Refunds are processed within 5–7 working days.";
+
+if(msg.includes("payment"))
+return "We accept UPI, Debit Card, Credit Card, and Net Banking.";
+
+if(msg.includes("contact"))
+return "You can contact us at support@example.com.";
+
+if(msg.includes("thank"))
+return "You're welcome! 😊";
+
+if(msg.includes("bye"))
+return "Thank you for visiting. Have a wonderful day! 👋";
+
+return "I'm sorry, I didn't understand that. Could you please rephrase your question?";
+
+}
+
+</script>
+
+</body>
+</html>
